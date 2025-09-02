@@ -1,4 +1,4 @@
-package com.lss;
+package com.lss.helloWorld;
 
 /**
  * Hello world!
