@@ -9,6 +9,10 @@ public class ObjectCasting {
         Dog dog = (Dog) animal;// Downcasting (explicit)
         dog.bark();
         dog.eat();
+
+        int i = 0;
+        i += 10D;
+        System.out.println(i);
     }
 
 }

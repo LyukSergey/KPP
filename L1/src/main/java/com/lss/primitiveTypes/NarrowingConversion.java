@@ -10,6 +10,7 @@ public class NarrowingConversion {
         System.out.println("Converted int: " + convertedInt); // Output will be 123 (decimal part lost)
 
         System.out.println("Integer MAX_VALUE: " + Integer.MAX_VALUE);
+        System.out.println("Integer MIN_VALUE: " + Integer.MIN_VALUE);
         long largeLong = 20000000000L; // Value exceeding int range
         int anotherInt = (int) largeLong; // Explicit cast to int
 
@@ -18,5 +19,7 @@ public class NarrowingConversion {
 
 //        byte bar = 1;
 //        byte bar2 = bar + 1; // Compilation error: cannot convert from int to byte
+        final Atr atr = new Atr();
+        atr.body = "10";
     }
 }

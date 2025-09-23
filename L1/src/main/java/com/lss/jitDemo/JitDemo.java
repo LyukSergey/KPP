@@ -13,7 +13,7 @@ public class JitDemo {
 
     public static void main(String[] args) {
         long startTime, endTime;
-        long iterations = 2_000_000_000L; // Велика кількість ітерацій
+        long iterations = 1_000_000L; // Велика кількість ітерацій
         int calculationParam = 100;
 
         System.out.println("Починаємо експеримент, щоб побачити JIT-оптимізацію...");
