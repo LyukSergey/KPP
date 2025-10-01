@@ -14,5 +14,12 @@ public class Alpha {
         System.out.println("1 - Alpha class variables initialization block");
     }
 
+    public int calc(int a, int b) {
+        return a + b;
+    }
+    public int calc(int a, int b, int c) {
+        return calc(a, b) + c;
+    }
+
 
 }

@@ -17,7 +17,7 @@ public class Airline {
 
     public Airline(String name, List<Airplane> airplanes) {
         this.name = name;
-        this.airplanes = new ArrayList<>(airplanes);
+        this.airplanes = airplanes;
     }
 
     /**
@@ -109,9 +109,8 @@ public class Airline {
     }
 
     public void printFleet() {
-        System.out.println("Авіапарк компанії '" + this.name + "':");
-        for (Airplane plane : airplanes) {
-            System.out.println(plane);
+        for (int i = 0; i < airplanes.size(); i++) {
+            System.out.println(airplanes.get(i));
         }
     }
 }
