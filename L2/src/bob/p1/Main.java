@@ -1,8 +1,5 @@
 package bob.p1;
 
-import bob.Teacher;
-import bob.User;
-
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -20,12 +17,6 @@ public class Main {
 //
 //        System.out.println(plankton.getName() + " id : " + plankton.getId());
 //        System.out.println("number of heroes : " + SpongeBobHeroes.getNumberOfHeroes());
-
-        final User bob = new User("Bob", 30);
-        System.out.println(bob);
-
-        new Teacher("Alice", 28).showName();
-
 
     }
 }
