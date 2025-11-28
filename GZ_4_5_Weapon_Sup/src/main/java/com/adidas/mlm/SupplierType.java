@@ -1,6 +1,6 @@
 package com.adidas.mlm;
 
-enum SupplyType {
+enum SupplierType {
     WEAPONRY,
     MEDICAL,
     FOOD,       // Perishable
