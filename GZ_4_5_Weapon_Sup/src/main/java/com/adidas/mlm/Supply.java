@@ -1,12 +1,12 @@
 package com.adidas.mlm;
 
-class Supplier {
+class Supply {
     private String name;
     private SupplierType type;
     private int quantity;
     private int storageDays;
 
-    public Supplier(SupplierType type, String name, int quantity, int storageDays) {
+    public Supply(SupplierType type, String name, int quantity, int storageDays) {
         this.type = type;
         this.name = name;
         this.quantity = quantity;
