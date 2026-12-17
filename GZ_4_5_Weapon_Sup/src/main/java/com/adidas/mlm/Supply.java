@@ -2,11 +2,11 @@ package com.adidas.mlm;
 
 class Supply {
     private String name;
-    private SupplierType type;
+    private SupplyType type;
     private int quantity;
     private int storageDays;
 
-    public Supply(SupplierType type, String name, int quantity, int storageDays) {
+    public Supply(SupplyType type, String name, int quantity, int storageDays) {
         this.type = type;
         this.name = name;
         this.quantity = quantity;
@@ -14,7 +14,7 @@ class Supply {
     }
 
     public String name() { return name; }
-    public SupplierType type() { return type; }
+    public SupplyType type() { return type; }
     public int quantity() { return quantity; }
     public int storageDays() { return storageDays; }
 
@@ -26,7 +26,7 @@ class Supply {
 
     // Helper to check if item is perishable
     public boolean isPerishable() {
-        return type == SupplierType.FOOD || type == SupplierType.MEDICAL;
+        return type == SupplyType.FOOD || type == SupplyType.MEDICAL;
     }
 }
 

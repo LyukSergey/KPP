@@ -48,7 +48,7 @@ public class MilitaryInventoryManagement {
     // Hint: Use filter() and mapToInt() with sum().
     public int totalQuantityOfWeaponrySupplies() {
         return supplies.stream()
-                .filter(s -> s.type() == SupplierType.WEAPONRY) // Filter for Weaponry
+                .filter(s -> s.type() == SupplyType.WEAPONRY) // Filter for Weaponry
                 .mapToInt(Supply::quantity)                   // Map to int quantity
                 .sum();                                       // Sum
     }
@@ -58,7 +58,7 @@ public class MilitaryInventoryManagement {
     // Hint: Use filter(), mapToInt(), and average().
     public double averageStorageDaysForMedicalSupplies() {
         return supplies.stream()
-                .filter(s -> s.type() == SupplierType.MEDICAL)  // Filter for Medical
+                .filter(s -> s.type() == SupplyType.MEDICAL)  // Filter for Medical
                 .mapToInt(Supply::storageDays)                // Map to int storageDays
                 .average()                                    // Calculate average
                 .orElse(0.0);                                 // Default if empty
@@ -67,7 +67,7 @@ public class MilitaryInventoryManagement {
     // 5. Group Supplies by Type (New Method)
     // Requirement: Group all supplies by their type.
     // Hint: Use Collectors.groupingBy().
-    public Map<SupplierType, List<Supply>> groupSuppliesByType() {
+    public Map<SupplyType, List<Supply>> groupSuppliesByType() {
         return supplies.stream()
                 .collect(Collectors.groupingBy(Supply::type));
     }
@@ -78,7 +78,7 @@ public class MilitaryInventoryManagement {
     public void summaryOfPerishableSuppliesByType() {
         System.out.println("\n--- Summary of Perishable Supplies (Grouped by Type & Summed) ---");
 
-        Map<SupplierType, Integer> summary = supplies.stream()
+        Map<SupplyType, Integer> summary = supplies.stream()
                 .filter(Supply::isPerishable) // Filter perishable
                 .collect(Collectors.groupingBy(
                         Supply::type,
@@ -90,7 +90,7 @@ public class MilitaryInventoryManagement {
     }
 
     // Method from original diagram (kept for utility)
-    public void getSuppliesByType(SupplierType type) {
+    public void getSuppliesByType(SupplyType type) {
         System.out.println("\n--- Supplies of type: " + type + " ---");
         supplies.stream()
                 .filter(s -> s.type() == type)
@@ -101,13 +101,13 @@ public class MilitaryInventoryManagement {
         MilitaryInventoryManagement mim = new MilitaryInventoryManagement();
 
         // Adding test data
-        mim.addSupply(new Supply(SupplierType.WEAPONRY, "AK-74", 100, 365));
-        mim.addSupply(new Supply(SupplierType.WEAPONRY, "Javelin", 10, 50));
-        mim.addSupply(new Supply(SupplierType.MEDICAL, "Bandages", 500, 120));
-        mim.addSupply(new Supply(SupplierType.MEDICAL, "Morphine", 30, 10));  // Perishable, low qty
-        mim.addSupply(new Supply(SupplierType.FOOD, "MRE Packs", 1000, 10));
-        mim.addSupply(new Supply(SupplierType.FOOD, "Bread", 20, 2));         // Perishable, low qty
-        mim.addSupply(new Supply(SupplierType.CLOTHING, "Boots", 200, 600));
+        mim.addSupply(new Supply(SupplyType.WEAPONRY, "AK-74", 100, 365));
+        mim.addSupply(new Supply(SupplyType.WEAPONRY, "Javelin", 10, 50));
+        mim.addSupply(new Supply(SupplyType.MEDICAL, "Bandages", 500, 120));
+        mim.addSupply(new Supply(SupplyType.MEDICAL, "Morphine", 30, 10));  // Perishable, low qty
+        mim.addSupply(new Supply(SupplyType.FOOD, "MRE Packs", 1000, 10));
+        mim.addSupply(new Supply(SupplyType.FOOD, "Bread", 20, 2));         // Perishable, low qty
+        mim.addSupply(new Supply(SupplyType.CLOTHING, "Boots", 200, 600));
 
         // 1. Test Filter Perishable Low Quantity
         System.out.println("\n1. Perishable items with quantity < 50:");
@@ -127,7 +127,7 @@ public class MilitaryInventoryManagement {
 
         // 5. Test Group By Type
         System.out.println("\n5. Grouped by Type:");
-        Map<SupplierType, List<Supply>> grouped = mim.groupSuppliesByType();
+        Map<SupplyType, List<Supply>> grouped = mim.groupSuppliesByType();
         grouped.forEach((k, v) -> {
             System.out.println(k + ": " + v.size() + " items");
         });
