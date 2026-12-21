@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 440 240" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Interface -->
+  <rect x="110" y="12" width="220" height="72" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+  <text x="220" y="40" text-anchor="middle" font-size="18" fill="#854d0e">&#171;interface&#187;</text>
+  <text x="220" y="68" text-anchor="middle" font-size="22" fill="#1e293b">Comparable</text>
+  <!-- Implementing class -->
+  <rect x="140" y="176" width="160" height="52" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="220" y="210" text-anchor="middle" font-size="24" fill="#1e293b">Cat</text>
+  <!-- Dashed line with hollow triangle (realization) -->
+  <path d="M220 176 L220 100" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="9 7"/>
+  <!-- Hollow triangle at interface -->
+  <path d="M220 84 L204 108 L236 108 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+</svg>

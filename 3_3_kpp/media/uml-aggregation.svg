@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="110" viewBox="0 0 560 110" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Whole -->
+  <rect x="12" y="30" width="270" height="52" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="3"/>
+  <text x="147" y="64" text-anchor="middle" font-size="20" fill="#1e293b">AnimalByAgeComparator</text>
+  <!-- Part -->
+  <rect x="420" y="30" width="128" height="52" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="3"/>
+  <text x="484" y="64" text-anchor="middle" font-size="22" fill="#1e293b">Order</text>
+  <!-- Solid line with hollow diamond (aggregation) at the whole -->
+  <path d="M314 56 L420 56" fill="none" stroke="#334155" stroke-width="3"/>
+  <path d="M282 56 L298 44 L314 56 L298 68 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+</svg>
