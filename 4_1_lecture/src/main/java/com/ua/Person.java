@@ -1,6 +1,7 @@
 package com.ua;
 
 public class Person {
+
     private int age;
     private String name;
     private String lastName;
@@ -30,5 +31,4 @@ public class Person {
     public String toString() {
         return name + " " + lastName + " (" + age + ")";
     }
-
 }

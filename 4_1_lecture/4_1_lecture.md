@@ -263,32 +263,17 @@ int compare(T o1, T o2);
 list.sort(Comparator.comparingInt(Person::getAge));
 
 // Зворотний порядок
-        list.
-
-sort(Comparator.comparingInt(Person::getAge).
-
-reversed());
+list.sort(Comparator.comparingInt(Person::getAge).reversed());
 
 // Ланцюжок правил (багаторівневе сортування)
-        list.
-
-sort(
-        Comparator.comparing(Person::getLastName)
-              .
-
-thenComparing(Person::getName)
-              .
-
-thenComparingInt(Person::getAge)
+list.
+sort(Comparator.comparing(Person::getLastName)
+              .thenComparing(Person::getName)
+              .thenComparingInt(Person::getAge)
 );
 
 // Безпечна обробка null (уникнення NullPointerException)
-        list.
-
-sort(Comparator.comparing(
-                Person::getLastName,
-        Comparator.nullsLast(String::compareToIgnoreCase)
-));
+list.sort(Comparator.comparing(Person::getLastName, Comparator.nullsLast(String::compareToIgnoreCase)));
 ```
 
 ---
@@ -305,9 +290,7 @@ Map<String, Comparator<Product>> sorters = Map.of(
         "price_desc", Comparator.comparing(Product::getPrice).reversed(),
         "rating", Comparator.comparingDouble(Product::getRating).reversed()
 );
-products.
-
-sort(sorters.getOrDefault(sortParam, sorters.get("price_asc")));
+products.sort(sorters.getOrDefault(sortParam, sorters.get("price_asc")));
 ```
 
 ### 4.2. Сортування за кількома полями (таблиці, звіти, таблиця лідерів)

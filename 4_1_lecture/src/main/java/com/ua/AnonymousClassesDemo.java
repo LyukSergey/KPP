@@ -6,7 +6,17 @@ import java.util.List;
 
 interface Workable {
 
+    public static final String NAME = "John";
+
     void work();
+
+    default void doSomeJob() {
+        extracted();
+    }
+
+    private static void extracted() {
+        System.out.println("do some job");
+    }
 }
 
 class Tiler implements Workable {
@@ -35,6 +45,14 @@ public class AnonymousClassesDemo {
         };
         tiler.work();
 
+        new Workable() {
+            @Override
+            public void work() {
+                int x = 20; //method local variable або scope, override class variable
+                System.out.println("I need a rubber hammer (anonymous class) === " + x);
+            }
+        }.work();
+
         // 3. Анонімний клас + анонімний об'єкт
         new Workable() {
             @Override
@@ -44,6 +62,11 @@ public class AnonymousClassesDemo {
         }.work();
 
         // 4. Сортування через анонімний Comparator
+        final int maxValue = Integer.MAX_VALUE;
+        Integer.compare(maxValue, 100);
+        System.out.println("maxValue: " + maxValue);
+        final int minValue = Integer.MIN_VALUE;
+        System.out.println("minValue: " + minValue);
         List<Person> people = new ArrayList<>(List.of(
                 new Person(30, "John", "Doe"),
                 new Person(25, "Jane", "Doe"),
