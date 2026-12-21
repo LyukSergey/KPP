@@ -23,14 +23,17 @@ public class AnonymousClassesDemo {
         // 1. Конкретний клас
         Tiler john = new Tiler();
         doSomeJob(john);
+        int x = 10;
 
         // 2. Анонімний клас
         Workable tiler = new Workable() {
             @Override
             public void work() {
-                System.out.println("I need a rubber hammer (anonymous class)");
+                int x = 20; //method local variable або scope
+                System.out.println("I need a rubber hammer (anonymous class) === " + x);
             }
         };
+        tiler.work();
 
         // 3. Анонімний клас + анонімний об'єкт
         new Workable() {
