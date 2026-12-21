@@ -29,7 +29,7 @@ public class AnonymousClassesDemo {
         Workable tiler = new Workable() {
             @Override
             public void work() {
-                int x = 20; //method local variable або scope
+                int x = 20; //method local variable або scope, override class variable
                 System.out.println("I need a rubber hammer (anonymous class) === " + x);
             }
         };

@@ -56,6 +56,14 @@ public class FunctionalInterfacesDemo {
         List<Person> p4 = createPeople();
         p4.removeIf(person -> person.getName().startsWith("B")); // 4. Лямбда
         System.out.println("Lambda: " + p4);
+
+        int x = 10; //effectively final
+        List<Person> p5 = createPeople();
+        p4.removeIf(person -> {
+            System.out.println("Print x: " + x);
+            return person.getName().startsWith("B"); // 4. Лямбда
+        });
+        System.out.println("Lambda: " + p5);
     }
 
     static <T> T sumOfTwo(T t1, T t2, Adder<T> adder) {
