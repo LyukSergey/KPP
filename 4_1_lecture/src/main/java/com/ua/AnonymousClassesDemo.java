@@ -3,6 +3,7 @@ package com.ua;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.TreeSet;
 
 interface Workable {
 
@@ -77,10 +78,19 @@ public class AnonymousClassesDemo {
         people.sort(new Comparator<>() {
             @Override
             public int compare(Person o1, Person o2) {
-                return Integer.compare(o1.getAge(), o2.getAge());
+                return -Integer.compare(o1.getAge(), o2.getAge());
             }
         });
+
         System.out.println(people);
+
+        final TreeSet<String> strings = new TreeSet<>(Comparator.reverseOrder());
+        strings.add("f");
+        strings.add("a");
+        strings.add("a");
+        strings.add("c");
+        strings.add("b");
+        System.out.println(strings);
     }
 
     public static void doSomeJob(Workable workable) {

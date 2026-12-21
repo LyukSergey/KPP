@@ -436,10 +436,8 @@ String str = sumOfTwo("hello ", "world", (a, b) -> a.concat(b)); // "hello world
 поведінку) як аргумент методу** або як дані.
 
 ```java
-(parameters)->
-
-expression
-        (parameters) ->{statements; }
+(parameters)->expression
+(parameters) ->{statements; }
 ```
 
 Складається з трьох частин:
@@ -463,9 +461,7 @@ public static void sayHello() {
 
 // Стало:
 ()->{
-        System.out.
-
-println("hello!");
+        System.out.println("hello!");
 }
 ```
 

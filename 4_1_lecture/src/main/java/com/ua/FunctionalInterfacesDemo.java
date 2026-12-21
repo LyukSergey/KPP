@@ -23,6 +23,7 @@ public class FunctionalInterfacesDemo {
 
     public static void main(String[] args) {
         // Generic Functional Interface
+        //static <T> T sumOfTwo(T t1, T t2, Adder<T> adder)
         int bar = sumOfTwo(1, 2, new Adder<Integer>() {
             @Override
             public Integer add(Integer t1, Integer t2) {
