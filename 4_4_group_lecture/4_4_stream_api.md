@@ -20,7 +20,8 @@
 2. **Проміжні операції (intermediate operations)** — виконують дії над даними та повертають інший потік. Вони **ліниві (lazy evaluation)**:
    не виконуються, поки не викличеться термінальна операція.
 3. **Термінальні операції (terminal operations)** — генерують фінальний результат після виконання всіх проміжних операцій.
-4. Стрім у Java **запускається лише термінальною операцією** через ліниві обчислення (lazy evaluation): проміжні операції (filter, map, sorted,
+4. Стрім у Java **запускається лише термінальною операцією** через ліниві обчислення (lazy evaluation): проміжні операції (filter, map,
+   sorted,
    peek) не обробляють дані одразу, а лише будують ланцюжок (конвеєр) перетворень і повертають новий Stream. Реальне виконання стартує
    тільки тоді, коли викликається термінальна операція (collect, count, findFirst, forEach, reduce тощо), яка вимагає конкретний результат.
 
@@ -29,6 +30,7 @@ List<Integer> list = Stream.of(1, 2, 3, 4, 5) // Stream source
         .filter(x -> x % 2 == 0)              // Intermediate operation
         .collect(Collectors.toList());        // Terminal operation
 ```
+
 ![img.png](img.png)
 
 ### Java 7 vs Stream API
@@ -39,7 +41,7 @@ List<Integer> list = Stream.of(1, 2, 3, 4, 5) // Stream source
 //GROCERY - продукти
 List<Transaction> groceryTransactions = new ArrayList<>();
 for(Transaction t :transactions){
-        if(t.getType() == Transaction.GROCERY){
+        if(t.getType() ==Transaction.GROCERY){
         groceryTransactions.add(t);
     }
 }
@@ -169,6 +171,7 @@ System.out.println("Size: "+stream.count()); // Size: 5
 ```java
 Stream<T> stream = Stream.concat(Stream < T > stream1, Stream < T > stream2);
 ```
+
 ![concat demo](./assets/concat.gif)
 
 **Example:**
@@ -198,6 +201,7 @@ stream3.forEach(System.out::println);
 //Supplier - постачальник
 Stream<T> stream = Stream.generate(Supplier < T > supplier);
 ```
+
 ![generate demo](./assets/generate.gif)
 **Example:**
 
@@ -231,6 +235,7 @@ f3dba81f-67d3-47a1-9dcf-2db4db042895
 ```java
 Stream<T> stream = Stream.iterate(T seed, UnaryOperator < T > unaryOperator);
 ```
+
 ![iterate demo](assets/iterate.gif)
 
 **Example:**
@@ -259,6 +264,7 @@ values.forEach(System.out::println);
 ![img_2.png](img_2.png)
 
 ![example_1_explained demo](assets/example_1_explained.gif)
+
 ### `filter()`
 
 Повертає потік з елементами, які задовольняють деяку умову (`Predicate`). Предикат — функціональний інтерфейс, який приймає один аргумент і
@@ -412,6 +418,7 @@ Filtered 4
 **Example 2 (демонстрація поелементного проходження конвеєра):**
 
 ```java
+//%d — специфікатор формату для цілого числа (decimal integer): підставляє поточне значення x (наприклад, 0, 3, 5).
 Stream.of(0,3,0,0,5)
         .peek(x ->System.out.format("before distinct: %d%n",x))
         .distinct()
@@ -529,7 +536,7 @@ Stream.of("A","B","C")
         .parallel()
         .forEach(x ->System.out.println("forEach: "+x));
 
-Stream.of("A","B","C")
+        Stream.of("A","B","C")
         .parallel()
         .forEachOrdered(x ->System.out.println("forEachOrdered: "+x));
 ```
@@ -765,4 +772,141 @@ System.out.println(res);
 
 ```text
 Employee(name=Sofia, age=33, salary=4000.0, workExperience=12)
+```
+
+---
+
+## Частина 5. Ознайомлення з `Collectors`
+
+`collect()` — це термінальна операція, яка збирає елементи потоку в конкретну структуру даних (`List`, `Set`, `Map`), рядок або агреговане
+значення. Утилітний клас `Collectors` містить готові фабричні методи для найпоширеніших сценаріїв.
+
+### `Collectors.toList()` та `Collectors.toSet()`
+
+Збирають елементи потоку у список (`List`) або множину (`Set` — автоматично прибирає дублікати).
+
+**Example:**
+
+```java
+List<String> list = Stream.of("Java", "Spring", "Java", "Stream")
+        .collect(Collectors.toList());
+System.out.println(list); // [Java, Spring, Java, Stream]
+
+Set<String> set = Stream.of("Java", "Spring", "Java", "Stream")
+        .collect(Collectors.toSet());
+System.out.println(set); // [Java, Spring, Stream] (порядок не гарантується)
+```
+
+---
+Collectors.joining()
+Об'єднує елементи Stream<String> в один рядок. Можна вказати роздільник, префікс і суфікс.
+
+```java
+String result = Stream.of("Java", "Stream", "API")
+        .collect(Collectors.joining(", ", "[", "]"));
+System.out.println(result); // [Java, Stream, API]
+```
+
+---
+Collectors.toMap()
+Перетворює потік на Map<K, V>, де перший аргумент визначає ключ, а другий — значення.
+
+```java
+List<Employee> employees = List.of(
+        new Employee("Borys", 47, 5300, 23),
+        new Employee("Anna", 25, 1800, 4),
+        new Employee("Sofia", 33, 4000, 12)
+);
+
+Map<String, Double> salariesByName = employees.stream()
+        .collect(Collectors.toMap(
+                Employee::getName,
+                Employee::getSalary
+        ));
+System.out.println(salariesByName); // {Borys=5300.0, Anna=1800.0, Sofia=4000.0}
+```
+
+Важливо: якщо в потоці трапляться однакові ключі, toMap() кине IllegalStateException. Щоб цього уникнути, передають третій аргумент — функцію злиття (merge function), наприклад (existing, replacement) -> existing.
+
+```java
+List<Employee> employees = List.of(
+        new Employee("Borys", 47, 5300, 23),
+        new Employee("Anna", 25, 1800, 4),
+        new Employee("Anna", 31, 2600, 7),
+        new Employee("Sofia", 33, 4000, 12)
+);
+
+// 1. Без merge function — впаде з IllegalStateException: Duplicate key Anna
+Map<String, Double> broken = employees.stream()
+        .collect(Collectors.toMap(
+                Employee::getName,
+                Employee::getSalary
+        ));
+
+// 2. Залишаємо перше (вже наявне) значення: existing
+Map<String, Double> keepFirst = employees.stream()
+        .collect(Collectors.toMap(
+                Employee::getName,
+                Employee::getSalary,
+                (existing, replacement) -> existing
+        ));
+// {Borys=5300.0, Anna=1800.0, Sofia=4000.0}
+
+// 3. Перезаписуємо новим значенням: replacement
+Map<String, Double> keepLast = employees.stream()
+        .collect(Collectors.toMap(
+                Employee::getName,
+                Employee::getSalary,
+                (existing, replacement) -> replacement
+        ));
+// {Borys=5300.0, Anna=2600.0, Sofia=4000.0}
+
+// 4. Агрегуємо (наприклад, беремо більшу зарплату або сумуємо)
+Map<String, Double> maxSalary = employees.stream()
+        .collect(Collectors.toMap(
+                Employee::getName,
+                Employee::getSalary,
+                Double::max
+        ));
+// {Borys=5300.0, Anna=2600.0, Sofia=4000.0}
+```
+
+---
+Collectors.groupingBy()
+Групує елементи потоку за певною ознакою у Map<K, List<T>>.
+
+```java
+Map<String, List<String>> byFirstLetter = Stream.of("Anna", "Borys", "Andrii", "Sofia")
+        .collect(Collectors.groupingBy(name -> name.substring(0, 1)));
+System.out.println(byFirstLetter); // {A=[Anna, Andrii], B=[Borys], S=[Sofia]}
+```
+
+Можна комбінувати з іншими колекторами (downstream collector), наприклад порахувати кількість елементів у кожній групі:
+```java
+Map<String, Long> countByFirstLetter = Stream.of("Anna", "Borys", "Andrii", "Sofia")
+        .collect(Collectors.groupingBy(
+                name -> name.substring(0, 1),
+                Collectors.counting()
+        ));
+System.out.println(countByFirstLetter); // {A=2, B=1, S=1}
+```
+Collectors.partitioningBy()
+Окремий випадок групування за булевою умовою (Predicate). Завжди повертає Map<Boolean, List<T>> із двома ключами: true і false.
+
+```java
+Map<Boolean, List<Integer>> partitioned = Stream.of(1, 2, 3, 4, 5, 6)
+        .collect(Collectors.partitioningBy(n -> n % 2 == 0));
+System.out.println(partitioned); // {false=[1, 3, 5], true=[2, 4, 6]}
+```
+---
+Підсумкові колектори: counting(), summingInt(), averagingDouble()
+Дозволяють отримати агреговані значення напряму через collect().
+
+```java
+long total = employees.stream().collect(Collectors.counting());
+double avgSalary = employees.stream()
+        .collect(Collectors.averagingDouble(Employee::getSalary));
+
+System.out.println("Кількість: " + total);       // 3
+System.out.println("Середня ЗП: " + avgSalary);  // 3700.0
 ```
