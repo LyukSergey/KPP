@@ -29,12 +29,14 @@ List<Integer> list = Stream.of(1, 2, 3, 4, 5) // Stream source
         .filter(x -> x % 2 == 0)              // Intermediate operation
         .collect(Collectors.toList());        // Terminal operation
 ```
+![img.png](img.png)
 
 ### Java 7 vs Stream API
 
 **Java 7:**
 
 ```java
+//GROCERY - продукти
 List<Transaction> groceryTransactions = new ArrayList<>();
 for(Transaction t :transactions){
         if(t.getType() == Transaction.GROCERY){
@@ -167,6 +169,7 @@ System.out.println("Size: "+stream.count()); // Size: 5
 ```java
 Stream<T> stream = Stream.concat(Stream < T > stream1, Stream < T > stream2);
 ```
+![concat demo](./assets/concat.gif)
 
 **Example:**
 
@@ -192,9 +195,10 @@ stream3.forEach(System.out::println);
 **Syntax:**
 
 ```java
+//Supplier - постачальник
 Stream<T> stream = Stream.generate(Supplier < T > supplier);
 ```
-
+![generate demo](./assets/generate.gif)
 **Example:**
 
 ```java
@@ -227,6 +231,7 @@ f3dba81f-67d3-47a1-9dcf-2db4db042895
 ```java
 Stream<T> stream = Stream.iterate(T seed, UnaryOperator < T > unaryOperator);
 ```
+![iterate demo](assets/iterate.gif)
 
 **Example:**
 
@@ -251,10 +256,15 @@ values.forEach(System.out::println);
 
 ## Частина 3. Проміжні операції (Intermediate Operations)
 
+![img_2.png](img_2.png)
+
+![example_1_explained demo](assets/example_1_explained.gif)
 ### `filter()`
 
 Повертає потік з елементами, які задовольняють деяку умову (`Predicate`). Предикат — функціональний інтерфейс, який приймає один аргумент і
 повертає `boolean`.
+
+![filter demo](assets/filter.gif)
 
 **Example:**
 
@@ -276,6 +286,8 @@ list.stream()
 
 Повертає потік з результуючими елементами після застосування деякої функції до кожного з них. Може використовуватись для зміни типу
 елементів.
+
+![map demo](assets/map.gif)
 
 **Example:**
 
@@ -446,6 +458,8 @@ List<Integer> result = Stream.generate(() -> random.nextInt(20))
 Повертає елементи до тих пір, поки вони задовольняють умову (`Predicate` повертає `true`). Схожий на `limit()`, але працює не з числом, а з
 умовою.
 
+![takewhile demo](assets/takewhile.gif)
+
 **Example:**
 
 ```java
@@ -476,6 +490,8 @@ System.out.println(ans); // [3, 4, 5]
 
 Пропускає елементи до тих пір, поки вони задовольняють умову, потім повертає частину потоку, яка залишилась. Якщо для першого елемента
 предикат повернув `false`, жодного елемента пропущено не буде.
+
+![dropwhile demo](assets/dropwhile.gif)
 
 **Example:**
 
@@ -550,6 +566,8 @@ System.out.println("Count: "+count); // Count: 5
 
 Дозволяє перетворити всі елементи потоку в один об’єкт (наприклад, порахувати суму). Спочатку береться `identity` і перший елемент,
 застосовується `accumulator`, і `identity` стає результатом. Далі процес повторюється для решти елементів.
+
+![reduce.gif](assets/reduce.gif)
 
 **Example:**
 
@@ -663,6 +681,8 @@ ans2.ifPresent(value ->System.out.println("Any Value: "+value));  // 1
 
 Повертає `true`, якщо **всі** елементи потоку задовольняють умову (`Predicate`). Якщо зустрічається елемент, для якого предикат повертає
 `false`, оператор одразу припиняє перевірку і повертає `false`.
+
+![allmatch_1 demo](assets/allmatch_1.gif)
 
 **Example:**
 
