@@ -35,13 +35,17 @@ public class ProducerConsumerDemo {
     public void consume() throws InterruptedException {
         int consumed = 0;
         while (consumed < 10) {
+            //thread-2 - wait()
             synchronized (lock) {
+                //thread-2
                 while (queue.isEmpty()) {
                     lock.wait(); // черга порожня -> чекаємо виробника
                 }
+                //thread-2
                 int value = queue.poll();
                 System.out.println("   Спожив: " + value);
                 consumed++;
+                //thread-2
                 lock.notifyAll(); // будимо виробника
             }
             Thread.sleep(120);

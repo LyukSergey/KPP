@@ -27,12 +27,13 @@ public class LocksDemo {
         private int count = 0;
         private final Lock lock = new ReentrantLock();
         void increment() {
-            lock.lock();
+            lock.lock(); // memory lick
             try {
                 count++;
             } finally {
                 lock.unlock();
             }
+
         }
         int get() { return count; }
     }
